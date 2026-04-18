@@ -52,7 +52,7 @@ def progress_bar(total, progress):
 directoriesToOptimize = [
     r"C:\Windows\Logs",
     r"C:\Windows\Temp",
-    r"C:\Users\YourUser\AppData\Local\Temp"
+    r"C:\Users\Diego Chavez\AppData\Local\Temp"
 ]
 
 # Ejecución
