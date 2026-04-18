@@ -40,3 +40,21 @@ It is a small script to remove junk files from our windows operating system such
 6 - Configure any additional options you want for the task, such as conditions and advanced settings.
 
 7 - Click "OK" to save the scheduled task.
+
+## Claude wrapper fix (Windows)
+
+If `prompt-engineer` exits with code `0` but prints no response, apply this wrapper fix:
+
+1 - Use a Windows launcher (`prompt-engineer.cmd`) that calls Node:
+`node "%~dp0prompt-engineer.js" %*`
+
+2 - In `prompt-engineer.js`, resolve the agent file path with `path.resolve(...)` instead of a hardcoded escaped string path.
+
+3 - Invoke Claude with argument arrays and a direct Windows binary path (for example `...\\@anthropic-ai\\claude-code\\bin\\claude.exe`) to avoid shell escaping and command-length issues.
+
+4 - Forward captured stdout/stderr back to the terminal so the agent response is visible.
+
+Quick verification:
+
+- `prompt-engineer "Return exactly: WRAPPER_OK"`
+- Expected stdout: `WRAPPER_OK`
